@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro | Restaurante ZZ </title>
+<style>
+  :root {
+    --dark: #3d3935;
+    --dark-light: #4f4a45;
+    --cream: #f1ecdf;
+    --card: #ffffff;
+    --accent: #8a8473;
+    --accent-hover: #6f6a5c;
+    --text-dark: #2e2b27;
+    --text-light: #f1ecdf;
+    --error: #b3463f;
+    --success: #4a7c4e;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--cream);
+    color: var(--text-dark);
+  }
+
+  header {
+    background-color: var(--dark);
+    color: var(--text-light);
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-weight: bold;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+  }
+
+  nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 0.95rem;
+  }
+
+  nav a:hover { text-decoration: underline; }
+
+  .container {
+    max-width: 480px;
+    margin: 60px auto;
+    background-color: var(--card);
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+  }
+
+  h1 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+  }
+
+  .subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+  }
+
+  form { display: flex; flex-direction: column; gap: 18px; }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+
+  label { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); }
+
+  input {
+    padding: 11px 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input:focus { border-color: var(--accent); }
+
+  input.invalid { border-color: var(--error); }
+
+  .error-msg {
+    font-size: 0.78rem;
+    color: var(--error);
+    min-height: 14px;
+  }
+
+  .strength {
+    height: 5px;
+    border-radius: 3px;
+    background: #e2ddcf;
+    overflow: hidden;
+  }
+  .strength-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--error);
+    transition: width 0.3s, background-color 0.3s;
+  }
+
+  button {
+    margin-top: 10px;
+    background-color: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  button:hover { background-color: var(--accent-hover); }
+
+  .feedback {
+    text-align: center;
+    margin-top: 18px;
+    font-weight: 600;
+    display: none;
+  }
+  .feedback.success { color: var(--success); display: block; }
+  .feedback.error { color: var(--error); display: block; }
+
+  footer {
+    background-color: var(--dark);
+    color: var(--text-light);
+    text-align: center;
+    padding: 18px;
+    margin-top: 40px;
+    font-size: 0.85rem;
+  }
+
+  .login-link {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 0.9rem;
+  }
+  .login-link a { color: var(--accent-hover); text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">RESTAURANTE ZZ</div>
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="catalogo.html">Catálogo</a>
+    <a href="contato.html">Contato</a>
+    <a href="cadastro.html">Contato</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1>Criar conta</h1>
+  <p class="subtitle">Cadastre-se para acompanhar pedidos e novidades do Restaurante ZZ/p>
+
+  <form id="form-cadastro" novalidate>
+
+    <div class="field">
+      <label for="nome">Nome completo</label>
+      <input type="text" id="nome" name="nome" placeholder="Digite seu nome">
+      <span class="error-msg" id="erro-nome"></span>
+    </div>
+
+    <div class="field">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com">
+      <span class="error-msg" id="erro-email"></span>
+    </div>
+
+    <div class="field">
+      <label for="telefone">Telefone</label>
+      <input type="text" id="telefone" name="telefone" placeholder="(00) 00000-0000">
+      <span class="error-msg" id="erro-telefone"></span>
+    </div>
+
+    <div class="field">
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" name="senha" placeholder="Mínimo 6 caracteres">
+      <div class="strength"><div class="strength-bar" id="strength-bar"></div></div>
+      <span class="error-msg" id="erro-senha"></span>
+    </div>
+
+    <div class="field">
+      <label for="confirmar-senha">Confirmar senha</label>
+      <input type="password" id="confirmar-senha" name="confirmar-senha" placeholder="Repita a senha">
+      <span class="error-msg" id="erro-confirmar-senha"></span>
+    </div>
+
+    <button type="submit">Cadastrar</button>
+
+    <p class="feedback" id="feedback"></p>
+
+    <p class="login-link">Já tem conta? <a href="#">Entrar</a></p>
+  </form>
+</div>
+
+<footer>© 2026 Regimaisarte. Todos os direitos reservados.</footer>
+
+<script>
+  const form = document.getElementById('form-cadastro');
+
+  const campos = {
+    nome: document.getElementById('nome'),
+    email: document.getElementById('email'),
+    telefone: document.getElementById('telefone'),
+    senha: document.getElementById('senha'),
+    confirmarSenha: document.getElementById('confirmar-senha'),
+  };
+
+  const erros = {
+    nome: document.getElementById('erro-nome'),
+    email: document.getElementById('erro-email'),
+    telefone: document.getElementById('erro-telefone'),
+    senha: document.getElementById('erro-senha'),
+    confirmarSenha: document.getElementById('erro-confirmar-senha'),
+  };
+
+  const feedback = document.getElementById('feedback');
+  const strengthBar = document.getElementById('strength-bar');
+
+  // Máscara de telefone (00) 00000-0000
+  campos.telefone.addEventListener('input', () => {
+    let v = campos.telefone.value.replace(/\D/g, '').slice(0, 11);
+    if (v.length > 10) {
+      v = v.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
+    } else if (v.length > 6) {
+      v = v.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+    } else if (v.length > 2) {
+      v = v.replace(/(\d{2})(\d{0,5})/, '($1) $2');
+    } else if (v.length > 0) {
+      v = v.replace(/(\d{0,2})/, '($1');
+    }
+    campos.telefone.value = v;
+  });
+
+  // Indicador de força da senha
+  campos.senha.addEventListener('input', () => {
+    const val = campos.senha.value;
+    let score = 0;
+    if (val.length >= 6) score++;
+    if (val.length >= 10) score++;
+    if (/[A-Z]/.test(val)) score++;
+    if (/[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val)) score++;
+
+    const pct = Math.min((score / 5) * 100, 100);
+    strengthBar.style.width = pct + '%';
+
+    if (score <= 1) strengthBar.style.backgroundColor = '#b3463f';
+    else if (score <= 3) strengthBar.style.backgroundColor = '#c98a3a';
+    else strengthBar.style.backgroundColor = '#4a7c4e';
+  });
+
+  function marcarErro(campo, mensagem) {
+    campos[campo].classList.add('invalid');
+    erros[campo].textContent = mensagem;
+  }
+
+  function limparErro(campo) {
+    campos[campo].classList.remove('invalid');
+    erros[campo].textContent = '';
+  }
+
+  function validarNome() {
+    const valor = campos.nome.value.trim();
+    if (valor.length < 3) {
+      marcarErro('nome', 'Digite seu nome completo.');
+      return false;
+    }
+    limparErro('nome');
+    return true;
+  }
+
+  function validarEmail() {
+    const valor = campos.email.value.trim();
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!regex.test(valor)) {
+      marcarErro('email', 'Digite um e-mail válido.');
+      return false;
+    }
+    limparErro('email');
+    return true;
+  }
+
+  function validarTelefone() {
+    const valor = campos.telefone.value.replace(/\D/g, '');
+    if (valor.length < 10) {
+      marcarErro('telefone', 'Digite um telefone válido com DDD.');
+      return false;
+    }
+    limparErro('telefone');
+    return true;
+  }
+
+  function validarSenha() {
+    const valor = campos.senha.value;
+    if (valor.length < 6) {
+      marcarErro('senha', 'A senha deve ter no mínimo 6 caracteres.');
+      return false;
+    }
+    limparErro('senha');
+    return true;
+  }
+
+  function validarConfirmarSenha() {
+    if (campos.confirmarSenha.value !== campos.senha.value || campos.confirmarSenha.value === '') {
+      marcarErro('confirmarSenha', 'As senhas não coincidem.');
+      return false;
+    }
+    limparErro('confirmarSenha');
+    return true;
+  }
+
+  // Validação em tempo real ao saIr do campo
+  campos.nome.addEventListener('blur', validarNome);
+  campos.email.addEventListener('blur', validarEmail);
+  campos.telefone.addEventListener('blur', validarTelefone);
+  campos.senha.addEventListener('blur', validarSenha);
+  campos.confirmarSenha.addEventListener('blur', validarConfirmarSenha);
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const validacoes = [
+      validarNome(),
+      validarEmail(),
+      validarTelefone(),
+      validarSenha(),
+      validarConfirmarSenha()
+    ];
+
+    const tudoValido = validacoes.every(Boolean);
+
+    if (!tudoValido) {
+      feedback.textContent = 'Por favor, corrija os campos destacados.';
+      feedback.className = 'feedback error';
+      return;
+    }
+
+    // Monta o objeto com os dados do usuário
+    const novoUsuario = {
+      nome: campos.nome.value.trim(),
+      email: campos.email.value.trim(),
+      telefone: campos.telefone.value.trim(),
+      senha: campos.senha.value
+    };
+
+    // Exemplo: salvar no localStorage (substitua por chamada a uma API real, se tiver backend)
+    const usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
+
+    const emailJaExiste = usuarios.some(u => u.email === novoUsuario.email);
+    if (emailJaExiste) {
+      feedback.textContent = 'Este e-mail já está cadastrado.';
+      feedback.className = 'feedback error';
+      return;
+    }
+
+    usuarios.push(novoUsuario);
+    localStorage.setItem('usuarios', JSON.stringify(usuarios));
+
+    feedback.textContent = 'Cadastro realizado com sucesso!';
+    feedback.className = 'feedback success';
+    form.reset();
+    strengthBar.style.width = '0%';
+
+    /*
+      Para conectar a uma API/backend, substitua o bloco acima por algo como:
+
+      fetch('/api/cadastro', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(novoUsuario)
+      })
+      .then(res => res.json())
+      .then(data => {
+        feedback.textContent = 'Cadastro realizado com sucesso!';
+        feedback.className = 'feedback success';
+        form.reset();
+      })
+      .catch(err => {
+        feedback.textContent = 'Erro ao cadastrar. Tente novamente.';
+        feedback.className = 'feedback error';
+      });
+    */
+  });
+</script>
+
+</body>
+</html>
